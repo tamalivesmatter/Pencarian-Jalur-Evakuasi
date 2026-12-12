@@ -3,10 +3,13 @@ CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -pedantic
 
 APP = evakuasi
 
+SRCDIR  = src
+INCDIR  = include
+
 all: $(APP)
 
-$(APP): main.cpp
-	$(CXX) $(CXXFLAGS) -o $@ $<
+$(APP): $(SRCDIR)/functions.cpp $(SRCDIR)/algorithms.cpp main.cpp
+	$(CXX) $(CXXFLAGS) -I$(INCDIR) -o $@ $^
 
 run: $(APP)
 	./$(APP)
